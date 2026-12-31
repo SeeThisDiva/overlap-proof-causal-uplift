@@ -1,0 +1,16 @@
+.git/
+.venv/
+data/
+*.zip
+*.parquet
+*.csv
+*.csv.gz
+.pytest_cache/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.env
+reports/runs/*.pkl
+.DS_Store
+Thumbs.db

@@ -1,0 +1,115 @@
+{
+  "phase": 2,
+  "seed": 42,
+  "dataset": {
+    "name": "synthetic_dgp",
+    "n_samples": 50000,
+    "n_train": 25000,
+    "n_test": 25000,
+    "n_features": 12,
+    "train_confounding_strength": 1.0,
+    "test_confounding_strength": 0.0,
+    "test_is_unconfounded_rct": true,
+    "naive_obs_diff_in_means_ate_train": 0.196138,
+    "p_min": 0.1,
+    "true_ate_test": 0.021011,
+    "true_tau_std_test": 0.112284,
+    "treat_rate_train": 0.49824,
+    "outcome_rate_train": 0.38296,
+    "n_folds_crossfit": 5,
+    "propensity_clip": 0.01
+  },
+  "models": {
+    "constant_ate": {
+      "pehe": 0.208032,
+      "ate_bias": 0.175128,
+      "pred_ate": 0.196138,
+      "spearman_r": null,
+      "top20_mean_mu0": 0.374957,
+      "top20_mean_tau": 0.020296,
+      "fit_predict_s": 0.0006,
+      "note": "naive observational train diff-in-means E[Y|T=1]-E[Y|T=0]"
+    },
+    "conversion_propensity": {
+      "pehe": 0.463857,
+      "ate_bias": 0.362796,
+      "pred_ate": 0.383807,
+      "spearman_r": 0.019673,
+      "top20_mean_mu0": 0.730181,
+      "top20_mean_tau": 0.002311,
+      "fit_predict_s": 0.4929
+    },
+    "s_learner": {
+      "pehe": 0.04416,
+      "ate_bias": 0.010576,
+      "pred_ate": 0.031587,
+      "spearman_r": 0.810159,
+      "top20_mean_mu0": 0.276005,
+      "top20_mean_tau": 0.201797,
+      "fit_predict_s": 0.5714
+    },
+    "t_learner": {
+      "pehe": 0.097288,
+      "ate_bias": 0.011114,
+      "pred_ate": 0.032125,
+      "spearman_r": 0.591162,
+      "top20_mean_mu0": 0.338903,
+      "top20_mean_tau": 0.163652,
+      "fit_predict_s": 0.8852
+    },
+    "x_learner": {
+      "pehe": 0.070538,
+      "ate_bias": 0.008861,
+      "pred_ate": 0.029872,
+      "spearman_r": 0.701228,
+      "top20_mean_mu0": 0.31691,
+      "top20_mean_tau": 0.180939,
+      "fit_predict_s": 6.1399,
+      "crossfit_audit": {
+        "n_folds": 5,
+        "n_propensity_clipped": 0,
+        "max_ipw_weight": 12.6614,
+        "ess": 20968.96
+      }
+    },
+    "dr_learner": {
+      "pehe": 0.107377,
+      "ate_bias": 0.009165,
+      "pred_ate": 0.030176,
+      "spearman_r": 0.57819,
+      "top20_mean_mu0": 0.36471,
+      "top20_mean_tau": 0.152694,
+      "fit_predict_s": 5.1978,
+      "crossfit_audit": {
+        "n_folds": 5,
+        "n_propensity_clipped": 0,
+        "max_ipw_weight": 12.6614,
+        "ess": 20968.96,
+        "psi_mean": 0.028903,
+        "psi_std": 0.921926
+      }
+    },
+    "leaky_dr_ablation": {
+      "pehe": 0.08978,
+      "ate_bias": 0.009246,
+      "pred_ate": 0.030257,
+      "spearman_r": 0.627551,
+      "top20_mean_mu0": 0.348161,
+      "top20_mean_tau": 0.165159,
+      "fit_predict_s": 1.7936
+    }
+  },
+  "artifacts": {
+    "metrics_json": "reports/metrics_phase_2.json",
+    "figure_png": "figures/phase2_synthetic_cate_pehe.png",
+    "test_preds_parquet": "data/processed/synthetic_test_preds.parquet"
+  },
+  "profiling": {
+    "elapsed_s": 16.5239,
+    "start_rss_mb": 181.63,
+    "peak_rss_mb": 287.29,
+    "end_rss_mb": 287.29,
+    "peak_rss_gb": 0.2806,
+    "max_ram_gb": 6.0
+  }
+}

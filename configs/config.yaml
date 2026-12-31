@@ -1,0 +1,23 @@
+seed: 42
+datasets:
+  criteo_raw_path: "data/raw/criteo/criteo-uplift-v2.1.csv.gz"
+  criteo_processed_path: "data/processed/criteo_sample.parquet"
+  criteo_sample_rows: 1500000
+  obd_dir: "data/raw/obd"
+synthetic_dgp:
+  n_samples: 50000
+  n_features: 12
+  p_min_sweep: [0.20, 0.10, 0.05, 0.02, 0.01, 0.005]
+uplift:
+  n_folds_crossfit: 5
+  bootstrap_resamples: 100
+  ci_alpha: 0.05
+ope:
+  clip_thresholds: [5.0, 10.0, 20.0, 50.0]
+  obp_atol: 1.0e-6
+campaign_budget_usd:
+  total_budget_usd: 100000
+  coupon_cost_usd: 15
+  incremental_margin_usd: 180
+profiling:
+  max_ram_gb: 6.0

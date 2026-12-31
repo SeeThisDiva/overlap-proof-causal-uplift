@@ -1,0 +1,89 @@
+{
+  "phase": 1,
+  "seed": 42,
+  "uplift": {
+    "n_samples": 50000,
+    "n_features": 12,
+    "confounding_strength": 1.0,
+    "p_min": 0.1,
+    "true_ate": 0.019267,
+    "empirical_ate": 0.02082,
+    "naive_diff_in_means": 0.196331,
+    "treated_rate": 0.4961,
+    "mean_y": 0.38202,
+    "propensity_min": 0.144785,
+    "propensity_max": 0.8556,
+    "propensity_mean": 0.498259,
+    "corr_propensity_mu0": 0.941091,
+    "segments": {
+      "sure_thing": {
+        "count": 14193,
+        "share": 0.28386,
+        "mean_mu0": 0.710515,
+        "mean_mu1": 0.7121,
+        "mean_tau": 0.001586,
+        "mean_abs_tau": 0.006659
+      },
+      "persuadable": {
+        "count": 10712,
+        "share": 0.21424,
+        "mean_mu0": 0.257783,
+        "mean_mu1": 0.454382,
+        "mean_tau": 0.196599,
+        "mean_abs_tau": 0.196599
+      },
+      "lost_cause": {
+        "count": 14518,
+        "share": 0.29036,
+        "mean_mu0": 0.073361,
+        "mean_mu1": 0.074412,
+        "mean_tau": 0.001051,
+        "mean_abs_tau": 0.006342
+      },
+      "sleeping_dog": {
+        "count": 10577,
+        "share": 0.21154,
+        "mean_mu0": 0.440849,
+        "mean_mu1": 0.329248,
+        "mean_tau": -0.111601,
+        "mean_abs_tau": 0.111601
+      }
+    }
+  },
+  "bandit": {
+    "n_rounds": 10000,
+    "n_actions": 4,
+    "n_features": 10,
+    "p_min": 0.1,
+    "behavior_temp": 2.5,
+    "eval_temp": 4.0,
+    "true_eval_value": 0.594044,
+    "true_behavior_value": 0.39712,
+    "empirical_behavior_reward": 0.3873,
+    "pscore_min": 0.100052,
+    "pscore_max": 0.699129,
+    "pscore_mean": 0.365407,
+    "max_importance_weight": 8.459657,
+    "max_theoretical_iw": 10.0,
+    "kish_ess": 3636.52
+  },
+  "dgp_oracle_budget_check": {
+    "total_budget_usd": 100000.0,
+    "coupon_cost_usd": 15.0,
+    "incremental_margin_usd": 180.0,
+    "n_targeted": 6666,
+    "fraction_targeted": 0.13332,
+    "actual_spend_usd": 99990.0,
+    "propensity_rank_net_profit_usd": -99449.37,
+    "uplift_rank_net_profit_usd": 199727.2,
+    "random_rank_net_profit_usd": -75601.15
+  },
+  "profiling": {
+    "elapsed_s": 0.0764,
+    "start_rss_mb": 36.29,
+    "peak_rss_mb": 57.54,
+    "end_rss_mb": 57.54,
+    "peak_rss_gb": 0.0562,
+    "max_ram_gb": 6.0
+  }
+}
